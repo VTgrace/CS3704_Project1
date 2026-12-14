@@ -13,6 +13,7 @@ import App from "./App";
 import { requestSchema, type Dependencies } from "../server/contracts";
 import { parseTimetable } from "../server/providers/vt";
 import { recommend } from "../server/recommend";
+import { markWalkthroughSeen } from "./services/onboarding";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -24,6 +25,8 @@ const columnIndex = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4 };
 type Day = keyof typeof columnIndex;
 
 function setup() {
+  // These are returning-user flows; the first-visit walkthrough is tested on its own.
+  markWalkthroughSeen(window.localStorage);
   const view = render(<App />);
   const body = view.baseElement as HTMLElement;
   const column = (day: Day) =>

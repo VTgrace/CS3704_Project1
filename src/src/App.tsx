@@ -13,7 +13,6 @@ import {
   RecommendedCourses,
 } from "./components/RecommendedCourses";
 import { ScheduleComparison } from "./components/ScheduleComparison";
-import { Modal } from "./components/Modal";
 import { Walkthrough } from "./components/Walkthrough";
 import {
   browserStorage,
