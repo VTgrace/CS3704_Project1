@@ -21,7 +21,18 @@ afterEach(() => {
   globalThis.fetch = realFetch;
 });
 
-const columnIndex = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4 };
+// AI-generated test (Claude): previous team's issue #3, theme toggle lag.
+test("the theme toggle switches the whole page at once", () => {
+  const { getByRole } = setup();
+  const root = document.documentElement;
+  fireEvent.click(getByRole("button", { name: "Switch to dark mode" }));
+  assert.equal(root.dataset.theme, "dark");
+  assert.equal(root.classList.contains("theme-switching"), false);
+  fireEvent.click(getByRole("button", { name: "Switch to light mode" }));
+  assert.equal(root.dataset.theme, "light");
+});
+
+const columnIndex ={ Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4 };
 type Day = keyof typeof columnIndex;
 
 function setup() {

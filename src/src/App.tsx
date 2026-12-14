@@ -1,5 +1,5 @@
 import { ChatHistory } from "./components/ChatHistory";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, Check, Search, SlidersHorizontal } from "lucide-react";
 import { Header } from "./components/Header";
 import { FilterSidebar } from "./components/FilterSidebar";
@@ -73,8 +73,15 @@ export default function App() {
     markWalkthroughSeen(browserStorage());
     setWalkthrough(false);
   };
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  // Switch themes before the browser paints, and all at once: hover
+  // transitions are paused for the switch so buttons don't fade in after
+  // the rest of the page has already changed (previous team's issue #3).
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("theme-switching");
+    root.dataset.theme = dark ? "dark" : "light";
+    void root.offsetHeight; // apply the new colors while transitions are off
+    root.classList.remove("theme-switching");
   }, [dark]);
   useEffect(() => {
     if (!toast) return;
